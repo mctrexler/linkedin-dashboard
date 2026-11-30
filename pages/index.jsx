@@ -342,32 +342,28 @@ function LinkedInPostsDashboard() {
         <div className="p-6 space-y-6">
             <header className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-8 space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-widest text-slate-600">A curated collection from the Climatographers</p>
-                <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">Climate Change on LinkedIn: Post Explorer</h1>
+                <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">Climate Change on LinkedIn Knowledge Base</h1>
                 <p className="max-w-4xl text-base sm:text-lg leading-relaxed text-slate-700">Discover climate conversations you might otherwise miss. Browse recent posts, explore a topic, or find contributions from a particular author—then follow the links to read, engage, and join the conversation on LinkedIn.</p>
-                <p className="text-sm leading-relaxed text-slate-700">Curated by the Climatographers, drawing on climate work dating to 1988 to support better understanding of climate risk, responses, and decisions.</p>
                 <details className="rounded-xl border border-slate-200 p-4 text-sm leading-relaxed text-slate-700">
                     <summary className="cursor-pointer font-semibold">About the Climatographers and this collection</summary>
                     <div className="mt-3 space-y-3">
-                    <p>Dr. Mark Trexler began working on climate change at the World Resources Institute in 1988 and founded a climate risk advisory firm in 1991. His work has included IPCC lead author and chapter editor roles. Laura Kosloff, J.D., brings environmental law and climate advisory experience. Together, they launched the Climatographers in 2012 and develop and curate the Climate Web.</p>
-                    <p>These collections grow out of that ongoing work on climate risk, decision support, and Climate Chess. Learn more <a className="underline" href="https://www.theclimateweb.com/climate-web-team/">about the Climatographers</a>, explore the <a className="underline" href="https://www.theclimateweb.com/">Climate Web</a>, or visit our <a className="underline" href="https://climatographer.com/">climate advisory website</a>.</p>
-                <div className="grid gap-4 lg:grid-cols-2 text-sm leading-relaxed text-slate-600">
-                    <p>This explorer complements the Climatographers’ short LinkedIn post reviews and our <em>Climate Change on LinkedIn</em> newsletter. It also offers a different experience from our Gemini Notebook: the Notebook helps weave connections and stories across post summaries; this tool helps you browse and locate individual posts.</p>
-                    <p>This is a selective collection, not a comprehensive archive of climate content on LinkedIn. We add selected posts over time, using short summaries and topic tags to make worthwhile contributions easier to discover.</p>
-                </div>
-                <p className="border-t border-slate-200 pt-4 text-sm leading-relaxed text-slate-700"><strong>Our purpose is discovery that leads back to LinkedIn.</strong> The summaries help you decide what interests you; each post’s title takes you directly to the original, where the full content and conversation belong.</p>
+                    <p>The Climatographers began working on climate change at the World Resources Institute in 1988 and founded the first U.S.-based climate risk advisory firm in 1991. They launched the Climatographers in 2012 to work on climate risk decision support and Climate Chess.</p>
+                    <p><a className="underline" href="https://theclimatographers.com/">Learn more about the Climatographers</a>.</p>
+                    <p>LinkedIn is one of the channels used by the Climatographers to track useful climate content. We've summarized thousands of useful LinkedIn posts that we think are particularly relevant to climate audiences, and this knowledge base is one of the ways that we organize that content and make it available.</p>
+                    <p>If you'd prefer selected posts in a newsletter format, <a className="underline" href="https://www.linkedin.com/newsletters/climate-change-on-linkedin-7246276184802504704/" target="_blank" rel="noopener noreferrer">sign up for our Climate Change on LinkedIn newsletter<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+                    <p className="border-t border-slate-200 pt-4"><strong>Our purpose is discovery that leads back to LinkedIn.</strong> Each summary includes a link directly to the original post, where you can access the full content and conversations surrounding that post.</p>
                     </div>
                 </details>
                 <div className="rounded-xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <h2 className="font-semibold text-slate-900">Know when there's something new to explore</h2>
-                        <p className="mt-1 text-sm leading-relaxed text-slate-600">Get email updates about new additions to our knowledgebases, with selected highlights. Choose LinkedIn, Podcasts, Books, or occasional Climatographers' insights. We expect to send LinkedIn and Podcast updates about once a week.</p>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-600">Also explore our <a className="underline" href="https://climate-podcasts.vercel.app/">Podcast Knowledgebase</a> for worthwhile climate conversations. Prefer LinkedIn? <a className="underline" href="https://www.linkedin.com/newsletters/climate-change-on-linkedin-7246276184802504704/" target="_blank" rel="noopener noreferrer">Follow our LinkedIn newsletter<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+                        <p className="mt-1 text-sm leading-relaxed text-slate-600">Get email updates about new additions to our knowledge bases so you'll know when to visit our Climate Change on LinkedIn Knowledge Base, our <a className="underline" href="https://climate-podcasts.vercel.app/">Climate Podcasts Knowledge Base</a>, or our coming-soon Climate Books Knowledge Base.</p>
                     </div>
-                    <a href="https://forms.aweber.com/form/72/435611072.htm" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">Get email updates<span className="sr-only"> (opens signup form in a new tab)</span></a>
+                    <a href="https://climatographer.optin.com/forms/a4cf10a5-03c1-4779-8f3c-af81d3ebd134" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">Get email updates<span className="sr-only"> (opens signup form in a new tab)</span></a>
                 </div>
                 {error && <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded p-2 inline-block">{error}</div>}
             </header>
-            <p className="text-sm leading-relaxed text-gray-600">Browse by author or topic, search the collection, or select a date window. Choose “Read full summary” for more context; click a post title to open LinkedIn.</p>
+            <p className="text-sm leading-relaxed text-gray-600">Browse by author or topic, search the collection, or select a date window. Hover over the cards to read a short summary. Then read the full summary or click on the link to jump directly to the post in LinkedIn.</p>
 
             {/* Controls */}
             <section className="grid gap-4 md:grid-cols-3">
