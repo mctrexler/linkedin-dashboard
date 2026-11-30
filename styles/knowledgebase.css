@@ -1,0 +1,57 @@
+/* Shared presentation contract: keep this file identical in all three knowledgebases. */
+html { font-size:16px; }
+body { margin:0; background:#f8fafc; color:#172b35; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:1rem; line-height:1.6; }
+*,*::before,*::after { box-sizing:border-box; }
+button,input,select,textarea { font-family:inherit; }
+.knowledgebase-page { width:100%; max-width:1280px; margin:0 auto; padding:24px; font-family:inherit; color:#172b35; }
+.knowledgebase-page > * + * { margin-top:24px; }
+.knowledgebase-page .collection-header { padding:32px; border:1px solid #e2e8f0; border-radius:16px; background:#f8fafc; }
+.knowledgebase-page .collection-header > * { margin:0; }
+.knowledgebase-page .collection-header > * + * { margin-top:18px; }
+.knowledgebase-page .collection-title { display:flex; align-items:center; gap:16px; }
+.knowledgebase-page .collection-title img { width:72px; height:72px; flex:0 0 72px; }
+.knowledgebase-page .collection-title h1 { margin:0; font-size:clamp(1.8rem,3.5vw,2.5rem); line-height:1.2; font-weight:700; letter-spacing:-.025em; color:#172b35; overflow-wrap:anywhere; }
+.knowledgebase-page .eyebrow { font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#53676c; }
+.knowledgebase-page .collection-header p { max-width:80ch; line-height:1.7; }
+.knowledgebase-page .collection-lead { font-size:1.1rem; color:#42565d; }
+.knowledgebase-page .collection-about { padding:16px; border:1px solid #e2e8f0; border-radius:12px; font-size:1rem; color:#42565d; }
+.knowledgebase-page .collection-about > summary { font-size:1rem; line-height:1.5; font-weight:650; cursor:pointer; color:#334155; }
+.knowledgebase-page .about-content { padding-top:12px; margin-top:0; }
+.knowledgebase-page .about-content p { font-size:1rem; margin-bottom:0; }
+.knowledgebase-page .about-content > p + p { margin-top:12px; }
+.knowledgebase-page .updates-panel { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px; border:1px solid #e2e8f0; border-radius:12px; background:white; }
+.knowledgebase-page .updates-panel h2 { margin:0 0 6px; font-size:1rem; font-weight:650; }
+.knowledgebase-page .updates-panel p { margin:0; font-size:1rem; }
+.knowledgebase-page .updates-cta { display:inline-flex; flex-shrink:0; align-items:center; justify-content:center; min-height:44px; padding:12px 20px; border-radius:8px; font-size:1rem; font-weight:650; line-height:1.5; text-align:center; background:#0f172a; color:white; text-decoration:none; }
+.knowledgebase-page .updates-cta:hover { background:#334155; }
+.knowledgebase-page .collection-instructions { font-size:1rem; line-height:1.7; color:#53676c; }
+.knowledgebase-page .collection-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.knowledgebase-page .collection-card { display:flex; flex-direction:column; gap:12px; padding:22px; border:1px solid #d5dedb; border-radius:16px; background:white; min-width:0; }
+.knowledgebase-page .collection-card h2,.knowledgebase-page .card-title { margin:0; font-size:1.125rem; line-height:1.4; font-weight:650; }
+.knowledgebase-page .summary-preview { font-size:1rem; line-height:1.65; color:#42565d; }
+.knowledgebase-page .episode-series,.knowledgebase-page .episode-date,.knowledgebase-page .card-meta { font-size:.875rem; line-height:1.5; color:#53676c; }
+.knowledgebase-page .read-summary { min-height:44px; padding:11px 18px; border:0; border-radius:8px; background:#165d50; color:white; font-size:1rem; font-weight:600; text-decoration:none; }
+.knowledgebase-page .collection-filters input:not([type=checkbox]),.knowledgebase-page .collection-filters select,.knowledgebase-page .collection-filters button { min-height:44px; font-size:1rem; border-radius:8px; }
+.knowledgebase-page .collection-filters input:not([type=checkbox]) { min-width:0; }
+.knowledgebase-page .collection-filters > div { min-width:0; }
+.knowledgebase-page .collection-filters > div > label,.knowledgebase-page .filter-label { font-size:.8rem; font-weight:700; letter-spacing:.05em; color:#53676c; }
+.knowledgebase-dialog { width:min(760px,calc(100% - 32px)); max-width:760px; max-height:88vh; padding:28px; border:1px solid #cbd8d2; border-radius:16px; background:white; color:#172b35; font:inherit; overflow:auto; }
+.knowledgebase-dialog::backdrop { background:rgba(8,27,26,.65); }
+.knowledgebase-dialog h2 { font-size:1.6rem; line-height:1.35; }
+.knowledgebase-dialog .full-summary,.knowledgebase-dialog .book-summary p,.knowledgebase-dialog .summary-text { font-size:1rem; line-height:1.8; overflow-wrap:anywhere; }
+.knowledgebase-dialog button { min-height:44px; font-size:1rem; }
+:focus-visible { outline:3px solid #137a69; outline-offset:3px; }
+@media(max-width:1000px) { .knowledgebase-page .collection-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) {
+ .knowledgebase-page { padding:16px; }
+ .knowledgebase-page .collection-header { padding:20px; }
+ .knowledgebase-page .collection-title { gap:12px; align-items:flex-start; }
+ .knowledgebase-page .collection-title img { width:56px; height:56px; flex-basis:56px; }
+ .knowledgebase-page .collection-grid { grid-template-columns:1fr; }
+ .knowledgebase-page .updates-panel { flex-direction:column; align-items:stretch; gap:16px; }
+ .knowledgebase-page .updates-cta { width:100%; }
+ .knowledgebase-dialog { padding:20px; }
+}
+
+.knowledgebase-page .collection-card > p { margin:0; }
+.knowledgebase-page .collection-card > .read-summary { margin-top:auto; align-self:flex-start; }

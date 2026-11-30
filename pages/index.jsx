@@ -339,14 +339,14 @@ function LinkedInPostsDashboard() {
     if (loading) return <div className="p-6 text-sm text-gray-700">Loading LinkedIn posts…</div>;
 
     return (
-        <div className="p-6 space-y-6">
-            <header className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-8 space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-widest text-slate-600">A curated collection from the Climatographers</p>
-                <div className="flex items-center gap-4"><img src="/social-posts-illustration.svg" width="72" height="72" className="h-14 w-14 shrink-0 sm:h-[72px] sm:w-[72px]" alt="" /><h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">Climate Change on LinkedIn Knowledgebase</h1></div>
-                <p className="max-w-4xl text-base sm:text-lg leading-relaxed text-slate-700">Discover climate conversations you might otherwise miss. Browse recent posts, explore a topic, or find contributions from a particular author—then follow the links to read, engage, and join the conversation on LinkedIn.</p>
-                <details className="rounded-xl border border-slate-200 p-4 text-sm leading-relaxed text-slate-700">
+        <div className="p-6 space-y-6 knowledgebase-page">
+            <header className="collection-header rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-8 space-y-4">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-widest text-slate-600">A curated collection from the Climatographers</p>
+                <div className="collection-title flex items-center gap-4"><img src="/social-posts-illustration.svg" width="72" height="72" className="h-14 w-14 shrink-0 sm:h-[72px] sm:w-[72px]" alt="" /><h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">Climate Change on LinkedIn Knowledgebase</h1></div>
+                <p className="collection-lead max-w-4xl text-base sm:text-lg leading-relaxed text-slate-700">Discover climate conversations you might otherwise miss. Browse recent posts, explore a topic, or find contributions from a particular author—then follow the links to read, engage, and join the conversation on LinkedIn.</p>
+                <details className="collection-about rounded-xl border border-slate-200 p-4 text-sm leading-relaxed text-slate-700">
                     <summary className="cursor-pointer font-semibold">About the Climatographers and this collection</summary>
-                    <div className="mt-3 space-y-3">
+                    <div className="about-content mt-3 space-y-3">
                     <p>The Climatographers began working on climate change at the World Resources Institute in 1988, and founded the first U.S.-based climate risk advisory firm in 1991. They launched the Climatographers in 2012 to continue their work on climate risk decision support as well as their work on climate change and climate risk knowledge management. Today, with the help of AI tools, the Climatographers deploy a complex climate knowledge ecosystem to advance climate change decision-making, and to help Team Climate Urgency play better Climate Chess. In addition, they are always looking for ways to leverage their work for the benefit of anyone concerned about or working on climate change. This knowledgebase is one example of that.</p>
                     <p><a className="underline" href="https://climatographer.com">Learn more about the Climatographers</a>.</p>
                     <p>LinkedIn is one of the channels used by the Climatographers to track useful climate content. We've summarized thousands of useful LinkedIn posts that we think are particularly relevant to climate audiences, and this knowledgebase is one of the ways that we organize that content and make it available.</p>
@@ -354,19 +354,19 @@ function LinkedInPostsDashboard() {
                     <p className="border-t border-slate-200 pt-4"><strong>Our purpose is discovery that leads back to LinkedIn.</strong> Each summary includes a link directly to the original post, where you can access the full content and conversations surrounding that post.</p>
                     </div>
                 </details>
-                <div className="rounded-xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div className="updates-panel rounded-xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <h2 className="font-semibold text-slate-900">Know when there's something new to explore</h2>
                         <p className="mt-1 text-sm leading-relaxed text-slate-600">Get email updates about new additions to our knowledgebases so you'll know when to visit our Climate Change on LinkedIn Knowledgebase, our <a className="underline" href="https://climate-podcasts.vercel.app/">Climate Podcast Knowledgebase</a>, or our coming-soon Climate Books Knowledgebase.</p>
                     </div>
-                    <a href="https://climatographer.optin.com/forms/a4cf10a5-03c1-4779-8f3c-af81d3ebd134" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">Get email updates<span className="sr-only"> (opens signup form in a new tab)</span></a>
+                    <a href="https://climatographer.optin.com/forms/a4cf10a5-03c1-4779-8f3c-af81d3ebd134" target="_blank" rel="noopener noreferrer" className="updates-cta inline-flex shrink-0 items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">Get email updates<span className="sr-only"> (opens signup form in a new tab)</span></a>
                 </div>
                 {error && <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded p-2 inline-block">{error}</div>}
             </header>
-            <p className="text-sm leading-relaxed text-gray-600">Browse by author or topic, search the collection, or select a date window. Hover over the cards to read a short summary. Then read the full summary or click on the link to jump directly to the post in LinkedIn.</p>
+            <p className="collection-instructions text-sm leading-relaxed text-gray-600">Browse by author or topic, search the collection, or select a date window. Hover over the cards to read a short summary. Then read the full summary or click on the link to jump directly to the post in LinkedIn.</p>
 
             {/* Controls */}
-            <section className="grid gap-4 md:grid-cols-3">
+            <section className="collection-filters grid gap-4 md:grid-cols-3">
                 <div className="space-y-1">
                     <label className="block text-xs uppercase text-gray-600">Post Authors</label>
                     <MultiSelect options={authorOptions} selected={authors} onChange={setAuthors} placeholder="All authors" />
@@ -429,7 +429,7 @@ function LinkedInPostsDashboard() {
 
             {!error && rows.length === 0 && <p>No posts have been published to this collection yet.</p>}
             {!error && rows.length > 0 && limited.length === 0 && <p>No posts match these filters. Try All time or reset the filters.</p>}
-            <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <section className="collection-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {limited.map((r, idx) => (
                     <LinkedInCard key={`${r.author}| ${r.title}| ${r.dateRaw}| ${idx} `} row={r} />
                 ))}
@@ -472,7 +472,7 @@ function LinkedInCard({ row }) {
     return (
         <div
             ref={cardRef}
-            className="relative overflow-visible border rounded-2xl p-4 bg-white shadow-sm hover:shadow-md cursor-default"
+            className="collection-card relative overflow-visible border rounded-2xl p-4 bg-white shadow-sm hover:shadow-md cursor-default"
             onMouseEnter={handleOpen}
             onMouseLeave={handleClose}
             onClick={handleCardClick}
@@ -480,10 +480,10 @@ function LinkedInCard({ row }) {
         >
             {/* Author + Headline */}
             <div className="mb-1">
-                <div className="text-[11px] uppercase tracking-wide text-gray-500">
+                <div className="card-meta text-[11px] uppercase tracking-wide text-gray-500">
                     {row.author || "(unknown)"}
                 </div>
-                <div className="text-base font-semibold leading-snug">
+                <div className="card-title text-base font-semibold leading-snug">
                     {row.url ? (
                         <a href={row.url} target="_blank" rel="noreferrer" className="hover:underline">
                             {row.headline || row.title || "(no title)"}
@@ -492,7 +492,7 @@ function LinkedInCard({ row }) {
                 </div>
             </div>
 
-            <button className="text-sm underline mt-2" onClick={() => { setOpen(false); setShowFull(true); }}>Read full summary</button>
+            <button className="read-summary text-sm underline mt-2" onClick={() => { setOpen(false); setShowFull(true); }}>Read full summary</button>
             {showFull && <SummaryDialog row={row} onClose={() => setShowFull(false)} />}
             {/* Date */}
             {(() => {
@@ -537,7 +537,7 @@ function LinkedInCard({ row }) {
                             <div className="text-xs text-gray-500">{row.dateRaw}</div>
                         ) : null}
                         {row.summary && <p className="mt-2 text-gray-700">{row.summary}</p>}
-                        <button className="text-sm underline mt-2" onClick={() => { setOpen(false); setShowFull(true); }}>Read full summary</button>
+                        <button className="read-summary text-sm underline mt-2" onClick={() => { setOpen(false); setShowFull(true); }}>Read full summary</button>
                         {row.tags?.length ? (
                             <div className="mt-2 flex flex-wrap gap-1">
                                 {safeTags(row).map((t) => (
@@ -685,11 +685,11 @@ function SummaryDialog({ row, onClose }) {
         ref.current?.showModal();
         return () => { ref.current?.close(); prior?.focus(); };
     }, []);
-    return <dialog ref={ref} onCancel={onClose} className="rounded-xl p-6 w-full max-w-3xl max-h-[90vh] backdrop:bg-black/40" aria-label={row.headline}>
+    return <dialog ref={ref} onCancel={onClose} className="knowledgebase-dialog rounded-xl p-6 w-full max-w-3xl max-h-[90vh] backdrop:bg-black/40" aria-label={row.headline}>
         <button className="float-right border rounded px-3 py-1" onClick={onClose}>Close</button>
         <h2 className="text-xl font-semibold pr-20">{row.headline}</h2>
         <p className="mt-2 text-sm text-gray-500">{row.author}</p>
         <a className="inline-block underline my-4" href={row.url} target="_blank" rel="noreferrer">Open original LinkedIn post</a>
-        <div className="whitespace-pre-wrap break-words text-sm leading-7">{row.full_summary || row.summary}</div>
+        <div className="summary-text whitespace-pre-wrap break-words text-sm leading-7">{row.full_summary || row.summary}</div>
     </dialog>;
 }
