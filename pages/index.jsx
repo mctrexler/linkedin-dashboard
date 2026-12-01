@@ -357,7 +357,7 @@ function LinkedInPostsDashboard() {
                 <div className="updates-panel rounded-xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <h2 className="font-semibold text-slate-900">Know when there's something new to explore</h2>
-                        <p className="mt-1 text-sm leading-relaxed text-slate-600">Get email updates about new additions to our knowledgebases so you'll know when to visit our Climate Change on LinkedIn Knowledgebase, our <a className="underline" href="https://climate-podcasts.vercel.app/">Climate Podcast Knowledgebase</a>, or our coming-soon Climate Books Knowledgebase.</p>
+                        <p className="mt-1 text-sm leading-relaxed text-slate-600">Get email updates about new additions to our knowledgebases so you'll know when to visit our Climate Change on LinkedIn Knowledgebase, our <a className="underline" href="https://climate-podcasts.vercel.app/">Climate Podcast Knowledgebase</a>, or our <a className="underline" href="https://climate-books.vercel.app/">Climate Books Knowledgebase</a>.</p>
                     </div>
                     <a href="https://climatographer.optin.com/forms/a4cf10a5-03c1-4779-8f3c-af81d3ebd134" target="_blank" rel="noopener noreferrer" className="updates-cta inline-flex shrink-0 items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">Get email updates<span className="sr-only"> (opens signup form in a new tab)</span></a>
                 </div>
