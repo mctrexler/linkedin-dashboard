@@ -368,7 +368,7 @@ function LinkedInPostsDashboard() {
                 </div>
                 {error && <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded p-2 inline-block">{error}</div>}
             </header>
-            <p className="collection-instructions text-sm leading-relaxed text-gray-600">Browse by author or topic, search the collection, or select a date window. Hover over the cards to read a short summary. Then read the full summary or click on the link to jump directly to the post in LinkedIn.</p>
+            <p className="collection-instructions text-sm leading-relaxed text-gray-600">Browse by author or topic, search the collection, or select a date window. Hover over a card or tap it to read a short summary. Select Jump to Post to read the original content and join the conversation on LinkedIn.</p>
 
             {/* Controls follow the same layout and labels as the Podcast Knowledgebase. */}
             <section aria-label="Collection filters" className="collection-filters grid gap-4 md:grid-cols-3">
@@ -421,7 +421,6 @@ function LinkedInPostsDashboard() {
 function LinkedInCard({ row }) {
     const [open, setOpen] = useState(false);
     const [openUp, setOpenUp] = useState(false);
-    const [showFull, setShowFull] = useState(false);
     const cardRef = React.useRef(null);
 
     useEffect(() => {
@@ -471,8 +470,7 @@ function LinkedInCard({ row }) {
                 </div>
             </div>
 
-            <button className="read-summary text-sm underline mt-2" onClick={() => { setOpen(false); setShowFull(true); }}>Read full summary</button>
-            {showFull && <SummaryDialog row={row} onClose={() => setShowFull(false)} />}
+            {row.url && <a className="read-summary text-sm mt-2" href={row.url} target="_blank" rel="noopener noreferrer">Jump to Post<span className="sr-only">: {row.headline || row.title} (opens LinkedIn in a new tab)</span></a>}
             <div className="text-xs text-gray-500 mb-2">{postWeekLabel(row)}</div>
 
             {/* Overlay */}
@@ -493,7 +491,7 @@ function LinkedInCard({ row }) {
                         <div>{row.headline || row.title}</div>
                         <div className="text-xs text-gray-500">{postWeekLabel(row)}</div>
                         {row.summary && <p className="mt-2 text-gray-700">{row.summary}</p>}
-                        <button className="read-summary text-sm underline mt-2" onClick={() => { setOpen(false); setShowFull(true); }}>Read full summary</button>
+                        {row.url && <a className="read-summary text-sm mt-2" href={row.url} target="_blank" rel="noopener noreferrer">Jump to Post<span className="sr-only">: {row.headline || row.title} (opens LinkedIn in a new tab)</span></a>}
                         {row.tags?.length ? (
                             <div className="mt-2 flex flex-wrap gap-1">
                                 {safeTags(row).map((t) => (
@@ -503,13 +501,7 @@ function LinkedInCard({ row }) {
                                 ))}
                             </div>
                         ) : null}
-                        {row.url && (
-                            <p className="mt-2">
-                                <a href={row.url} target="_blank" rel="noreferrer" className="underline">
-                                    Open LinkedIn post ↗
-                                </a>
-                            </p>
-                        )}
+
                     </div>
                 </div>
             )}
@@ -632,21 +624,4 @@ function MultiSelect({ options = [], selected = [], onChange, placeholder = "Sel
             )}
         </div>
     );
-}
-
-function SummaryDialog({ row, onClose }) {
-    const ref = React.useRef(null);
-    useEffect(() => {
-        const prior = document.activeElement;
-        ref.current?.showModal();
-        return () => { ref.current?.close(); prior?.focus(); };
-    }, []);
-    return <dialog ref={ref} onCancel={onClose} className="knowledgebase-dialog rounded-xl p-6 w-full max-w-3xl max-h-[90vh] backdrop:bg-black/40" aria-label={row.headline}>
-        <button className="float-right border rounded px-3 py-1" onClick={onClose}>Close</button>
-        <h2 className="text-xl font-semibold pr-20">{row.headline}</h2>
-        <p className="mt-2 text-sm text-gray-500">{row.author}</p>
-        <p className="text-sm text-gray-500">{postWeekLabel(row)}</p>
-        <a className="inline-block underline my-4" href={row.url} target="_blank" rel="noreferrer">Open original LinkedIn post</a>
-        <div className="summary-text whitespace-pre-wrap break-words text-sm leading-7">{row.full_summary || row.summary}</div>
-    </dialog>;
 }
