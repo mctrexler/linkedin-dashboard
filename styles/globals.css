@@ -6,3 +6,10 @@ html, body, #__next { height: 100%; } body { @apply bg-gray-50 text-gray-900; }
 .knowledgebase-page .search-controls input {width:100%;min-width:0;}
 .knowledgebase-page .search-controls input,.knowledgebase-page .search-controls select,.knowledgebase-page .search-controls button {border:1px solid #bdcbc7;border-radius:6px;padding:8px;background:white;font:inherit;}
 .knowledgebase-page .search-controls button {cursor:pointer;}
+
+/* Give padded links their own box instead of overlapping adjacent text line boxes. */
+.knowledgebase-page a.read-summary {display:inline-flex;align-items:center;justify-content:center;line-height:1.5;}
+.knowledgebase-page .linkedin-popup {padding:22px;}
+.linkedin-popup-content {display:flex;flex-direction:column;gap:12px;}
+.linkedin-popup-content .popup-summary {margin:0;line-height:1.7;overflow-wrap:anywhere;}
+.linkedin-popup-footer {margin-top:4px;padding-top:16px;border-top:1px solid #e2e8f0;}

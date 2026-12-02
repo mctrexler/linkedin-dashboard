@@ -476,10 +476,10 @@ function LinkedInCard({ row }) {
             {/* Overlay */}
             {open && (
                 <div
-                    className={`absolute left-0 right-0 rounded-2xl p-4 shadow-xl ring-1 ring-black/10 ${openUp ? 'bottom-0 mb-2' : 'top-0 mt-2'} z-50 mix-blend-normal`}
+                    className={`linkedin-popup absolute left-0 right-0 rounded-2xl p-4 shadow-xl ring-1 ring-black/10 ${openUp ? 'bottom-0 mb-2' : 'top-0 mt-2'} z-50 mix-blend-normal`}
                     style={{ backgroundColor: '#fff', opacity: 1 }}
                 >
-                    <div className="text-sm relative">
+                    <div className="linkedin-popup-content text-sm relative">
                         <button
                             className="absolute top-2 right-2 text-xs border rounded px-2 py-0.5 hover:bg-gray-50"
                             onClick={() => setOpen(false)}
@@ -490,8 +490,7 @@ function LinkedInCard({ row }) {
                         <div className="font-semibold pr-6">{row.author}</div>
                         <div>{row.headline || row.title}</div>
                         <div className="text-xs text-gray-500">{postWeekLabel(row)}</div>
-                        {row.summary && <p className="mt-2 text-gray-700">{row.summary}</p>}
-                        {row.url && <a className="read-summary text-sm mt-2" href={row.url} target="_blank" rel="noopener noreferrer">Jump to Post<span className="sr-only">: {row.headline || row.title} (opens LinkedIn in a new tab)</span></a>}
+                        {row.summary && <p className="popup-summary text-gray-700">{row.summary}</p>}
                         {row.tags?.length ? (
                             <div className="mt-2 flex flex-wrap gap-1">
                                 {safeTags(row).map((t) => (
@@ -501,7 +500,7 @@ function LinkedInCard({ row }) {
                                 ))}
                             </div>
                         ) : null}
-
+                        {row.url && <div className="linkedin-popup-footer"><a className="read-summary" href={row.url} target="_blank" rel="noopener noreferrer">Jump to Post<span className="sr-only">: {row.headline || row.title} (opens LinkedIn in a new tab)</span></a></div>}
                     </div>
                 </div>
             )}
