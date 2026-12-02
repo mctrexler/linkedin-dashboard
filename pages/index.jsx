@@ -2,6 +2,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 import Papa from "papaparse";
 import {postWeekLabel} from "../utils/postWeek.cjs";
+import {authorNameKey} from "../utils/authorName.cjs";
 import { parseLinkedInRelative } from "../utils/relativeDate";
 
 
@@ -254,10 +255,10 @@ function LinkedInPostsDashboard() {
         // Include flag: only drop explicit 'n'; keep others (fail open)
         out = out.filter((r) => (r.include ?? "y") !== "n");
 
-        // Authors (case-insensitive)
+        // Match case and accent variants while preserving displayed editorial names.
         if (authors && authors.length) {
-            const want = new Set(authors.map(norm));
-            out = out.filter((r) => want.has(norm(r.author)));
+            const want = new Set(authors.map(authorNameKey));
+            out = out.filter((r) => want.has(authorNameKey(r.author)));
         }
 
         // Tags: prefer pre-split r.tags_list; fallback to splitting r.tags string
