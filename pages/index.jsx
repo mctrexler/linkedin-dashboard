@@ -165,6 +165,7 @@ function LinkedInPostsDashboard() {
     const [authors, setAuthors] = useState([]);
     const [tags, setTags] = useState([]);
     const [period, setPeriod] = useState(-1); // All time by default
+    const [order, setOrder] = useState('newest');
     const [maxResults, setMaxResults] = useState(200);
     const [search, setSearch] = useState("");
 
@@ -318,7 +319,9 @@ function LinkedInPostsDashboard() {
                         ? b.dateObj.getTime()
                         : 0;
 
-            if (tb !== ta) return tb - ta;
+            if (!ta && tb) return 1;
+            if (!tb && ta) return -1;
+            if (tb !== ta) return order === 'oldest' ? ta - tb : tb - ta;
 
             const s = String(a.author || "").localeCompare(String(b.author || ""));
             if (s !== 0) return s;
@@ -327,7 +330,7 @@ function LinkedInPostsDashboard() {
                 String(b.headline || b.title || "")
             );
         });
-    }, [rows, authors, tags, period, search]);
+    }, [rows, authors, tags, period, search, order]);
 
 
 
@@ -365,61 +368,35 @@ function LinkedInPostsDashboard() {
             </header>
             <p className="collection-instructions text-sm leading-relaxed text-gray-600">Browse by author or topic, search the collection, or select a date window. Hover over the cards to read a short summary. Then read the full summary or click on the link to jump directly to the post in LinkedIn.</p>
 
-            {/* Controls */}
-            <section className="collection-filters grid gap-4 md:grid-cols-3">
+            {/* Controls follow the same layout and labels as the Podcast Knowledgebase. */}
+            <section aria-label="Collection filters" className="collection-filters grid gap-4 md:grid-cols-3">
                 <div className="space-y-1">
                     <label className="block text-xs uppercase text-gray-600">Selected Post Authors</label>
                     <MultiSelect options={authorOptions} selected={authors} onChange={setAuthors} placeholder="All authors" />
                 </div>
                 <div className="space-y-1">
-                    <label className="block text-xs uppercase text-gray-600">Tags</label>
-                    <MultiSelect options={tagOptions} selected={tags} onChange={setTags} placeholder="All tags" />
+                    <label className="block text-xs uppercase text-gray-600">Topics / tags</label>
+                    <MultiSelect options={tagOptions} selected={tags} onChange={setTags} placeholder="All topics" />
                 </div>
-                <div className="space-y-1">
-                    <label className="block text-xs uppercase text-gray-600">Search & Filters</label>
-                    <div className="flex items-center gap-2">
-                        <input
-                            className="flex-1 border rounded px-3 py-2 text-sm"
-                            placeholder="Search…"
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                        />
-                        <label className="text-xs text-gray-600">Period:</label>
-                        <select
-                            className="border rounded px-2 py-1 text-sm"
-                            value={period}
-                            onChange={(e) => setPeriod(Number(e.target.value))}
-                        >
-                            <option value={7}>Last 7</option>
-                            <option value={30}>Last 30</option>
-                            <option value={90}>Last 90</option>
-                            <option value={-1}>All time</option>
-                        </select>
-                    </div>
-                    <div className="flex items-center gap-2 mt-2">
-                        <span className="text-xs text-gray-600">Max results:</span>
-                        <select
-                            className="border rounded px-2 py-1 text-sm"
-                            value={maxResults}
-                            onChange={(e) => setMaxResults(Number(e.target.value))}
-                        >
-                            <option value={100}>100</option>
-                            <option value={200}>200</option>
-                            <option value={500}>500</option>
-                            <option value={-1}>All</option>
-                        </select>
-                        <button
-                            className="ml-auto text-xs px-3 py-1.5 border rounded bg-white"
-                            onClick={() => {
-                                setAuthors([]);
-                                setTags([]);
-                                setSearch("");
-                                setPeriod(-1);
-                            }}
-                        >
-                            Reset
-                        </button>
-                    </div>
+                <div className="search-controls">
+                    <label htmlFor="search">Search collection</label>
+                    <input id="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search titles, summaries, authors..." />
+                    <label htmlFor="period">Date window</label>
+                    <select id="period" value={period} onChange={e=>setPeriod(Number(e.target.value))}>
+                        <option value={-1}>All time</option>
+                        {[7,30,90,365].map(n=><option key={n} value={n}>Last {n} days</option>)}
+                    </select>
+                    <label htmlFor="order">Chronological order</label>
+                    <select id="order" value={order} onChange={e=>setOrder(e.target.value)}>
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                    </select>
+                    <label htmlFor="max">Maximum results</label>
+                    <select id="max" value={maxResults} onChange={e=>setMaxResults(Number(e.target.value))}>
+                        {[100,200,500].map(n=><option key={n} value={n}>{n}</option>)}
+                        <option value={-1}>All</option>
+                    </select>
+                    <button onClick={()=>{setAuthors([]);setTags([]);setSearch('');setPeriod(-1);setOrder('newest');setMaxResults(200);}}>Reset filters</button>
                 </div>
             </section>
 

@@ -1,2 +1,8 @@
 @tailwind base;@tailwind components;@tailwind utilities;
 html, body, #__next { height: 100%; } body { @apply bg-gray-50 text-gray-900; }
+
+/* Match the Podcast Knowledgebase search/date/order control group. */
+.knowledgebase-page .search-controls {display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.knowledgebase-page .search-controls input {width:100%;min-width:0;}
+.knowledgebase-page .search-controls input,.knowledgebase-page .search-controls select,.knowledgebase-page .search-controls button {border:1px solid #bdcbc7;border-radius:6px;padding:8px;background:white;font:inherit;}
+.knowledgebase-page .search-controls button {cursor:pointer;}
