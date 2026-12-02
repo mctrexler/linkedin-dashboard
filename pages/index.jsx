@@ -368,7 +368,7 @@ function LinkedInPostsDashboard() {
             {/* Controls */}
             <section className="collection-filters grid gap-4 md:grid-cols-3">
                 <div className="space-y-1">
-                    <label className="block text-xs uppercase text-gray-600">Post Authors</label>
+                    <label className="block text-xs uppercase text-gray-600">Selected Post Authors</label>
                     <MultiSelect options={authorOptions} selected={authors} onChange={setAuthors} placeholder="All authors" />
                 </div>
                 <div className="space-y-1">
