@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState, useMemo } from "react";
 import Papa from "papaparse";
+import {postWeekLabel} from "../utils/postWeek.cjs";
 import { parseLinkedInRelative } from "../utils/relativeDate";
 
 
@@ -471,26 +472,7 @@ function LinkedInCard({ row }) {
 
             <button className="read-summary text-sm underline mt-2" onClick={() => { setOpen(false); setShowFull(true); }}>Read full summary</button>
             {showFull && <SummaryDialog row={row} onClose={() => setShowFull(false)} />}
-            {/* Date */}
-            {(() => {
-                const isValid = (d) => d instanceof Date && !isNaN(d.getTime());
-                let when = "";
-
-                if (isValid(row?.posted_at)) {
-                    when = typeof formatDateShort === "function"
-                        ? formatDateShort(row.posted_at)
-                        : `${row.posted_at.getFullYear()}-${String(row.posted_at.getMonth() + 1).padStart(2, "0")}-${String(row.posted_at.getDate()).padStart(2, "0")}`;
-                } else if (isValid(row?.dateObj)) {
-                    when = typeof formatDateShort === "function"
-                        ? formatDateShort(row.dateObj)
-                        : `${row.dateObj.getFullYear()}-${String(row.dateObj.getMonth() + 1).padStart(2, "0")}-${String(row.dateObj.getDate()).padStart(2, "0")}`;
-                } else {
-                    when = row?.posted_iso_abs || row?.iso_week || "";
-                }
-
-                return when ? <div className="text-xs text-gray-500 mb-2">{when}</div> : null;
-            })()}
-
+            <div className="text-xs text-gray-500 mb-2">{postWeekLabel(row)}</div>
 
             {/* Overlay */}
             {open && (
@@ -508,11 +490,7 @@ function LinkedInCard({ row }) {
                         </button>
                         <div className="font-semibold pr-6">{row.author}</div>
                         <div>{row.headline || row.title}</div>
-                        {row.dateObj ? (
-                            <div className="text-xs text-gray-500">{formatDateShort(row.dateObj)}</div>
-                        ) : row.dateRaw ? (
-                            <div className="text-xs text-gray-500">{row.dateRaw}</div>
-                        ) : null}
+                        <div className="text-xs text-gray-500">{postWeekLabel(row)}</div>
                         {row.summary && <p className="mt-2 text-gray-700">{row.summary}</p>}
                         <button className="read-summary text-sm underline mt-2" onClick={() => { setOpen(false); setShowFull(true); }}>Read full summary</button>
                         {row.tags?.length ? (
@@ -666,6 +644,7 @@ function SummaryDialog({ row, onClose }) {
         <button className="float-right border rounded px-3 py-1" onClick={onClose}>Close</button>
         <h2 className="text-xl font-semibold pr-20">{row.headline}</h2>
         <p className="mt-2 text-sm text-gray-500">{row.author}</p>
+        <p className="text-sm text-gray-500">{postWeekLabel(row)}</p>
         <a className="inline-block underline my-4" href={row.url} target="_blank" rel="noreferrer">Open original LinkedIn post</a>
         <div className="summary-text whitespace-pre-wrap break-words text-sm leading-7">{row.full_summary || row.summary}</div>
     </dialog>;
