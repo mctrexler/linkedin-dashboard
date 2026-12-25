@@ -1,5 +1,6 @@
 import {createSign} from 'node:crypto';
 import {publicRecords} from '../../utils/sheetRecords.cjs';
+import {newestFirst} from '../../utils/postOrder.cjs';
 let cached;
 let collectionCache;
 async function token(){
@@ -23,9 +24,12 @@ export default async function handler(req,res){
    const access=await token();const range=encodeURIComponent("'Posts'!A1:R10000");
    const response=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(id)}/values/${range}?valueRenderOption=FORMATTED_VALUE`,{headers:{Authorization:`Bearer ${access}`},signal:AbortSignal.timeout(15000)});
    if(!response.ok)throw new Error('Spreadsheet read failed');const data=await response.json();
-   collectionCache={id,posts:publicRecords(data.values),expires:Date.now()+60000};
+   collectionCache={id,posts:newestFirst(publicRecords(data.values)),expires:Date.now()+60000};
   }
   const start=page*100,posts=collectionCache.posts.slice(start,start+100);
-  res.setHeader('Cache-Control','no-store');return res.status(200).json({posts,nextPage:start+100<collectionCache.posts.length?page+1:null});
+  // Vercel's edge may reuse a good response for a minute, the same window as collectionCache.
+  res.setHeader('Cache-Control','public, max-age=0, s-maxage=60');
+  const total=collectionCache.posts.length;
+  return res.status(200).json({posts,total,pageCount:Math.ceil(total/100),nextPage:start+100<total?page+1:null});
  }catch(error){console.error('Posts feed:',error.message);res.setHeader('Cache-Control','no-store');return res.status(503).json({error:'The collection is temporarily unavailable. Please try again shortly.'});}
 }

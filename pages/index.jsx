@@ -1,9 +1,11 @@
 "use client";
 import React, { useEffect, useState, useMemo } from "react";
+import Head from "next/head";
 import Papa from "papaparse";
 import {postWeekLabel} from "../utils/postWeek.cjs";
 import {authorNameKey} from "../utils/authorName.cjs";
 import { parseLinkedInRelative } from "../utils/relativeDate";
+import { loadPosts } from "../utils/loadPosts.cjs";
 
 
 
@@ -161,6 +163,7 @@ export default function LinkedInPostsPage() {
 function LinkedInPostsDashboard() {
     const [rows, setRows] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [total, setTotal] = useState(0);
     const [error, setError] = useState("");
 
     // Filters / controls
@@ -179,28 +182,34 @@ function LinkedInPostsDashboard() {
     useEffect(() => {
         const controller = new AbortController();
         async function load() {
-            try {
-                const data = { posts: [] };
-                let page = 0;
-                do {
-                    const response = await fetch('/api/posts?page=' + page, { signal: controller.signal });
-                    const batch = await response.json();
-                    if (!response.ok) throw new Error(batch.error || 'Collection unavailable');
-                    data.posts.push(...batch.posts);
-                    page = batch.nextPage;
-                } while (page !== null);
-                setRows(data.posts.map(r => ({ ...r,
-                    posted_at: r.posted_iso ? new Date(r.posted_iso + 'T00:00:00Z') : null,
-                    posted_iso_abs: r.posted_iso,
-                    tags_list: r.tags.toLowerCase().split(/[;,]/).map(t => t.trim()).filter(Boolean)
-                })));
+            async function fetchPage(page) {
+                const response = await fetch('/api/posts?page=' + page, { signal: controller.signal });
+                const batch = await response.json();
+                if (!response.ok) throw new Error(batch.error || 'Collection unavailable');
+                return batch;
+            }
+            async function loadFilters() {
                 const [authorRows, tagRows] = await Promise.all([tryFetchCSV('/linkedin_authors.csv'), tryFetchCSV('/linkedin_tags.csv')]);
                 if (!authorRows || !tagRows) throw new Error('Featured filter lists unavailable. Please reload.');
                 setAuthorOptions(extractCSVList(authorRows, ['author']));
                 setTagOptions(extractCSVList(tagRows, ['tag']));
-            } catch (e) {
-                if (e.name !== 'AbortError') setError(e.message);
-            } finally { setLoading(false); }
+            }
+            // Show the newest posts as soon as they arrive; older ones follow in the background.
+            const results = await Promise.allSettled([
+                loadPosts(fetchPage, (posts, count) => {
+                    setTotal(count);
+                    setRows(posts.map(r => ({ ...r,
+                        posted_at: r.posted_iso ? new Date(r.posted_iso + 'T00:00:00Z') : null,
+                        posted_iso_abs: r.posted_iso,
+                        tags_list: r.tags.toLowerCase().split(/[;,]/).map(t => t.trim()).filter(Boolean)
+                    })));
+                }),
+                loadFilters()
+            ]);
+            if (controller.signal.aborted) return;
+            const failure = results.find(r => r.status === 'rejected');
+            if (failure) setError(failure.reason.message);
+            setLoading(false);
         }
         load();
         return () => controller.abort();
@@ -341,10 +350,15 @@ function LinkedInPostsDashboard() {
         [filtered, maxResults]
     );
 
-    if (loading) return <div className="p-6 text-sm text-gray-700">Loading LinkedIn posts…</div>;
-
     return (
         <div className="p-6 space-y-6 knowledgebase-page">
+            <Head>
+                <title>Climate Change on LinkedIn Knowledgebase | The Climatographers</title>
+                <meta name="description" content="Search summaries of climate change posts on LinkedIn, selected by the Climatographers. Browse by author, topic or date, then jump to the original post." />
+                <meta property="og:type" content="website" />
+                <meta property="og:title" content="Climate Change on LinkedIn Knowledgebase" />
+                <meta property="og:description" content="Search summaries of climate change posts on LinkedIn, selected by the Climatographers." />
+            </Head>
             <header className="collection-header rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-8 space-y-4">
                 <p className="eyebrow text-xs font-semibold uppercase tracking-widest text-slate-600">A curated collection from the Climatographers</p>
                 <div className="collection-title flex items-center gap-4"><img src="/social-posts-illustration.svg" width="72" height="72" className="h-14 w-14 shrink-0 sm:h-[72px] sm:w-[72px]" alt="" /><h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">Climate Change on LinkedIn Knowledgebase</h1></div>
@@ -402,15 +416,18 @@ function LinkedInPostsDashboard() {
                 </div>
             </section>
 
-            <div className="text-sm text-gray-700">
-                Showing <strong>{limited.length}</strong> of <strong>{filtered.length}</strong> (from {rows.length} total).
+            <div className="text-sm text-gray-700" role="status">
+                {rows.length > 0 && <>Showing <strong>{limited.length}</strong> of <strong>{filtered.length}</strong> (from {rows.length} total).</>}
+                {loading && (rows.length === 0
+                    ? 'Loading LinkedIn posts…'
+                    : rows.length < total && ` Still loading older posts: ${rows.length} of ${total} ready. Searches and filters will fill in as they arrive.`)}
             </div>
 
-            {!error && rows.length === 0 && <p>No posts have been published to this collection yet.</p>}
-            {!error && rows.length > 0 && limited.length === 0 && <p>No posts match these filters. Try All time or reset the filters.</p>}
+            {!loading && !error && rows.length === 0 && <p>No posts have been published to this collection yet.</p>}
+            {!loading && !error && rows.length > 0 && limited.length === 0 && <p>No posts match these filters. Try All time or reset the filters.</p>}
             <section className="collection-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {limited.map((r, idx) => (
-                    <LinkedInCard key={`${r.author}| ${r.title}| ${r.dateRaw}| ${idx} `} row={r} />
+                {limited.map((r) => (
+                    <LinkedInCard key={r.id} row={r} />
                 ))}
             </section>
         </div>
