@@ -27,8 +27,9 @@ export default async function handler(req,res){
    collectionCache={id,posts:newestFirst(publicRecords(data.values)),expires:Date.now()+60000};
   }
   const start=page*100,posts=collectionCache.posts.slice(start,start+100);
-  // Vercel's edge may reuse a good response for a minute, the same window as collectionCache.
-  res.setHeader('Cache-Control','public, max-age=0, s-maxage=60');
+  // Vercel's edge serves its saved copy at once. Past a minute old, it also refreshes that copy from
+  // the sheet in the background, so visitors after a quiet spell (up to a week) do not wait for Google.
+  res.setHeader('Cache-Control','public, max-age=0, s-maxage=60, stale-while-revalidate=604800');
   const total=collectionCache.posts.length;
   return res.status(200).json({posts,total,pageCount:Math.ceil(total/100),nextPage:start+100<total?page+1:null});
  }catch(error){console.error('Posts feed:',error.message);res.setHeader('Cache-Control','no-store');return res.status(503).json({error:'The collection is temporarily unavailable. Please try again shortly.'});}
